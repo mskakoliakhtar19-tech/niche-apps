@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নোটিফিকেশন - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .notification {
+            background: white;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px #ddd;
+        }
+
+        .notification p {
+            margin-bottom: 5px;
+        }
+
+        .time {
+            color: gray;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔔 নোটিফিকেশন</h2>
+
+    <div class="notification">
+        <h3>স্বাগতম NICHE APPS-এ!</h3>
+        <p>আমাদের অ্যাপ ব্যবহার করার জন্য ধন্যবাদ।</p>
+        <span class="time">নতুন নোটিফিকেশন</span>
+    </div>
+
+    <div class="notification">
+        <h3>🛒 অর্ডার আপডেট</h3>
+        <p>আপনার অর্ডারের নতুন আপডেট এখানে দেখতে পাবেন।</p>
+        <span class="time">নমুনা নোটিফিকেশন</span>
+    </div>
+
+    <div class="notification">
+        <h3>🎉 বিশেষ অফার</h3>
+        <p>নতুন অফার ও ডিসকাউন্টের খবর এখানে পাবেন।</p>
+        <span class="time">নমুনা নোটিফিকেশন</span>
+    </div>
+
+    <button onclick="clearNotifications()">
+        সব নোটিফিকেশন মুছুন
+    </button>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function clearNotifications() {
+        const notifications =
+            document.querySelectorAll(".notification");
+
+        notifications.forEach(item => item.remove());
+
+        alert("নোটিফিকেশন তালিকা পরিষ্কার করা হয়েছে।");
+    }
+</script>
+
+</body>
+</html>
