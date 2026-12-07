@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - Registration</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.register-container {
+    max-width: 430px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ddd;
+}
+
+.register-container h2 {
+    text-align: center;
+    color: #008b50;
+    margin-bottom: 20px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    background: #008b50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.register-container p {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.register-container a {
+    color: #008b50;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="brand">
+        <h1>🇧🇩 NICHE APPS</h1>
+        <p>সবার আগে বাংলাদেশ</p>
+    </div>
+
+</header>
+
+<div class="register-container">
+
+    <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+
+    <form id="registerForm">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="আপনার সম্পূর্ণ নাম"
+        required>
+
+        <input
+        type="tel"
+        id="phone"
+        placeholder="মোবাইল নম্বর"
+        pattern="01[3-9][0-9]{8}"
+        maxlength="11"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="ইমেইল ঠিকানা">
+
+        <input
+        type="password"
+        id="password"
+        placeholder="পাসওয়ার্ড"
+        minlength="8"
+        required>
+
+        <input
+        type="password"
+        id="confirmPassword"
+        placeholder="পাসওয়ার্ড নিশ্চিত করুন"
+        minlength="8"
+        required>
+
+        <button
+        type="submit"
+        class="register-btn">
+
+        অ্যাকাউন্ট তৈরি করুন
+
+        </button>
+
+    </form>
+
+    <p>
+        আগে থেকেই অ্যাকাউন্ট আছে?
+        <a href="login.html">লগইন করুন</a>
+    </p>
+
+    <p>
+        <a href="index.html">হোমপেজে ফিরে যান</a>
+    </p>
+
+</div>
+
+<footer class="footer">
+
+    <h2>NICHE APPS 🇧🇩</h2>
+
+    <p>বাংলাদেশের সব প্রয়োজন, এখন এক অ্যাপেই।</p>
+
+</footer>
+
+<script>
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const password =
+    document.getElementById("password").value;
+
+    const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+
+        alert("দুটি পাসওয়ার্ড মিলছে না!");
+
+        return;
+
+    }
+
+    alert("রেজিস্ট্রেশন পেজ তৈরি হয়েছে। Firebase সংযোগের পর অ্যাকাউন্ট তৈরি চালু হবে।");
+
+});
+
+</script>
+
+</body>
+</html>
