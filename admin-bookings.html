@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NICHE APPS - Booking Management</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .booking-card {
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      color: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>NICHE APPS</h1>
+  <p>Booking Management</p>
+</header>
+
+<main>
+
+  <div class="box">
+    <h2>বুকিং পরিচালনা</h2>
+
+    <p>মোট বুকিং: <strong id="totalBookings">0</strong></p>
+
+    <button id="refreshButton">
+      বুকিং রিফ্রেশ করুন
+    </button>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="box">
+    <h3>বুকিংয়ের তালিকা</h3>
+
+    <div id="bookingList">
+      বুকিং লোড হচ্ছে...
+    </div>
+  </div>
+
+</main>
+
+<script type="module">
+
+  import { auth, app } from "./firebase.js";
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const db = getFirestore(app);
+
+  const bookingList = document.getElementById("bookingList");
+  const totalBookings = document.getElementById("totalBookings");
+  const message = document.getElementById("message");
+
+  onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+      window.location.href = "admin-login.html";
+      return;
+    }
+
+    try {
+
+      const adminDoc = await getDoc(
+        doc(db, "admins", user.uid)
+      );
+
+      if (!adminDoc.exists()) {
+        await signOut(auth);
+        window.location.href = "admin-login.html";
+        return;
+      }
+
+      loadBookings();
+
+    } catch (error) {
+
+      message.textContent = "Admin অনুমতি যাচাই করা যায়নি।";
+
+    }
+
+  });
+
+  async function loadBookings() {
+
+    bookingList.textContent = "বুকিং লোড হচ্ছে...";
+
+    try {
+
+      const snapshot = await getDocs(
+        collection(db, "bookings")
+      );
+
+      totalBookings.textContent = snapshot.size;
+
+      bookingList.replaceChildren();
+
+      if (snapshot.empty) {
+        bookingList.textContent = "এখনো কোনো বুকিং নেই।";
+        return;
+      }
+
+      snapshot.forEach(item => {
+
+        const data = item.data();
+
+        const card = document.createElement("div");
+        card.className = "booking-card";
+
+        const title = document.createElement("h3");
+        title.textContent = "বুকিং ID: " + item.id;
+
+        const customer = document.createElement("p");
+        customer.textContent =
+          "গ্রাহক: " + (data.customerName || data.name || "তথ্য নেই");
+
+        const service = document.createElement("p");
+        service.textContent =
+          "সেবা: " + (data.service || data.serviceName || "তথ্য নেই");
+
+        const date = document.createElement("p");
+        date.textContent =
+          "তারিখ: " + (data.date || "তথ্য নেই");
+
+        const status = document.createElement("p");
+        status.textContent =
+          "অবস্থা: " + (data.status || "অপেক্ষমাণ");
+
+        card.append(title, customer, service, date, status);
+
+        bookingList.appendChild(card);
+
+      });
+
+    } catch (error) {
+
+      console.error(error);
+
+      bookingList.textContent =
+        "বুকিং লোড করা যায়নি। Firebase সেটিংস পরীক্ষা করুন।";
+
+    }
+
+  }
+
+  document.getElementById("refreshButton")
+    .addEventListener("click", loadBookings);
+
+</script>
+
+</body>
+</html>
