@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.login-container {
+    max-width: 420px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ddd;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #008b50;
+    margin-bottom: 20px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #008b50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.login-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.login-container a {
+    color: #008b50;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <h1>🇧🇩 NICHE APPS</h1>
+        <p>সবার আগে বাংলাদেশ</p>
+    </div>
+</header>
+
+<div class="login-container">
+
+    <h2>আপনার অ্যাকাউন্টে প্রবেশ করুন</h2>
+
+    <form id="loginForm">
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="মোবাইল নম্বর"
+            pattern="01[3-9][0-9]{8}"
+            maxlength="11"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="পাসওয়ার্ড"
+            required
+        >
+
+        <button class="login-btn" type="submit">
+            লগইন করুন
+        </button>
+
+    </form>
+
+    <p>
+        নতুন ব্যবহারকারী?
+        <a href="register.html">অ্যাকাউন্ট তৈরি করুন</a>
+    </p>
+
+    <p>
+        <a href="index.html">হোমপেজে ফিরে যান</a>
+    </p>
+
+</div>
+
+<footer class="footer">
+    <h2>NICHE APPS 🇧🇩</h2>
+    <p>বাংলাদেশের সব প্রয়োজন, এখন এক অ্যাপেই।</p>
+</footer>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("লগইন ব্যবস্থা এখনো Firebase-এর সঙ্গে সংযুক্ত করা হয়নি।");
+
+});
+</script>
+
+</body>
+</html>
