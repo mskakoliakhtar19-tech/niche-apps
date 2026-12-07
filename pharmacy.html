@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - Pharmacy</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f7f5;
+}
+
+header {
+    background: #008b50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.product .icon {
+    font-size: 45px;
+}
+
+.product h3 {
+    color: #008b50;
+}
+
+button {
+    background: #008b50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+#cart {
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+@media(max-width: 350px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💊 NICHE APPS</h1>
+<h3>অনলাইন ফার্মেসি</h3>
+<p>সবার আগে বাংলাদেশ</p>
+</header>
+
+<div class="container">
+
+<h2>ওষুধ খুঁজুন</h2>
+
+<input
+class="search"
+id="search"
+placeholder="ওষুধের নাম লিখুন..."
+oninput="searchMedicine()">
+
+<div class="products" id="products">
+
+<div class="product">
+<div class="icon">💊</div>
+<h3>প্যারাসিটামল</h3>
+<p>দাম: ফার্মেসি নিশ্চিত করবে</p>
+<button onclick="addCart('প্যারাসিটামল')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="product">
+<div class="icon">🩺</div>
+<h3>মেডিকেল সামগ্রী</h3>
+<p>দাম: ফার্মেসি নিশ্চিত করবে</p>
+<button onclick="addCart('মেডিকেল সামগ্রী')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="product">
+<div class="icon">🧴</div>
+<h3>স্বাস্থ্যসেবা পণ্য</h3>
+<p>দাম: ফার্মেসি নিশ্চিত করবে</p>
+<button onclick="addCart('স্বাস্থ্যসেবা পণ্য')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="product">
+<div class="icon">🩹</div>
+<h3>ফার্স্ট এইড</h3>
+<p>দাম: ফার্মেসি নিশ্চিত করবে</p>
+<button onclick="addCart('ফার্স্ট এইড')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+</div>
+
+<div id="cart">
+<h3>🛒 আমার কার্ট</h3>
+<ul id="cartItems"></ul>
+<p id="cartCount">মোট পণ্য: ০</p>
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function addCart(name) {
+
+    cart.push(name);
+
+    showCart();
+
+}
+
+function showCart() {
+
+    const list = document.getElementById("cartItems");
+
+    list.innerHTML = "";
+
+    cart.forEach(function(item) {
+
+        const li = document.createElement("li");
+
+        li.textContent = item;
+
+        list.appendChild(li);
+
+    });
+
+    document.getElementById("cartCount").innerText =
+    "মোট পণ্য: " + cart.length;
+
+}
+
+function searchMedicine() {
+
+    const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+    const products = document
+    .querySelectorAll(".product");
+
+    products.forEach(function(product) {
+
+        product.style.display =
+        product.innerText.toLowerCase().includes(search)
+        ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
