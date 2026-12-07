@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সেটিংস - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087bdb;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>⚙️ অ্যাপ সেটিংস</h2>
+
+    <div class="card">
+
+        <div class="setting">
+            <span>🌐 ভাষা নির্বাচন</span>
+            <select id="language">
+                <option value="bn">বাংলা</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <div class="setting">
+            <span>🔔 নোটিফিকেশন</span>
+            <input type="checkbox" id="notifications" checked>
+        </div>
+
+        <div class="setting">
+            <span>🌙 ডার্ক মোড</span>
+            <input type="checkbox" id="darkMode">
+        </div>
+
+        <button onclick="saveSettings()">
+            সেটিংস সংরক্ষণ করুন
+        </button>
+
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    const language = document.getElementById("language");
+    const notifications = document.getElementById("notifications");
+    const darkMode = document.getElementById("darkMode");
+
+    function saveSettings() {
+        localStorage.setItem("appLanguage", language.value);
+        localStorage.setItem(
+            "notifications",
+            notifications.checked
+        );
+        localStorage.setItem(
+            "darkMode",
+            darkMode.checked
+        );
+
+        alert("আপনার সেটিংস সংরক্ষণ করা হয়েছে।");
+    }
+
+    function loadSettings() {
+        language.value =
+            localStorage.getItem("appLanguage") || "bn";
+
+        notifications.checked =
+            localStorage.getItem("notifications") !== "false";
+
+        darkMode.checked =
+            localStorage.getItem("darkMode") === "true";
+    }
+
+    loadSettings();
+</script>
+
+</body>
+</html>
