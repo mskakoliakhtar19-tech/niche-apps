@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NICHE APPS - Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #172554, #2563eb);
+    }
+
+    .login-box {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px #0003;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+
+    <h1>NICHE APPS</h1>
+
+    <p class="subtitle">Administrator Login</p>
+
+    <form id="adminLoginForm">
+
+      <label for="username">Admin Username</label>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Enter admin username"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Login to Admin Panel
+      </button>
+
+      <p id="message"></p>
+
+    </form>
+
+    <a href="index.html" class="back">
+      Back to Home
+    </a>
+
+  </div>
+
+  <script type="module">
+
+    import { loginUser } from "./auth.js";
+
+    const form = document.getElementById("adminLoginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      button.disabled = true;
+      message.textContent = "লগইন হচ্ছে...";
+
+      try {
+
+        const result = await loginUser(username, password);
+
+        if (result.success) {
+
+          message.textContent = "লগইন সফল!";
+
+          window.location.href = "admin.html";
+
+        } else {
+
+          message.textContent =
+            result.message || "লগইন সফল হয়নি।";
+
+        }
+
+      } catch (error) {
+
+        message.textContent =
+          "লগইন করতে সমস্যা হয়েছে। Firebase সেটিংস পরীক্ষা করুন।";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
