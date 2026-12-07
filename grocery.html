@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICHE APPS - Grocery</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f7f5;
+}
+
+header {
+    background: #008b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin: 10px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.card {
+    background: white;
+    padding: 18px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.icon {
+    font-size: 40px;
+}
+
+button {
+    background: #008b50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.cart {
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇧🇩 NICHE APPS</h1>
+<h3>🛒 অনলাইন মুদি বাজার</h3>
+<p>সবার আগে বাংলাদেশ</p>
+</header>
+
+<div class="container">
+
+<h2>আপনার প্রয়োজনীয় পণ্য খুঁজুন</h2>
+
+<input
+id="search"
+placeholder="পণ্যের নাম লিখুন..."
+oninput="searchProducts()">
+
+<div class="grid" id="products">
+
+<div class="card">
+<div class="icon">🍚</div>
+<h3>চাল</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('চাল')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🫘</div>
+<h3>ডাল</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('ডাল')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🛢️</div>
+<h3>ভোজ্য তেল</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('ভোজ্য তেল')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🥔</div>
+<h3>আলু</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('আলু')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🍅</div>
+<h3>টমেটো</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('টমেটো')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🥚</div>
+<h3>ডিম</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('ডিম')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🥛</div>
+<h3>দুধ</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('দুধ')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🐟</div>
+<h3>মাছ</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('মাছ')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🍗</div>
+<h3>মুরগির মাংস</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('মুরগির মাংস')">কার্টে যোগ করুন</button>
+</div>
+
+<div class="card">
+<div class="icon">🍎</div>
+<h3>ফলমূল</h3>
+<p>দাম: দোকান নিশ্চিত করবে</p>
+<button onclick="addProduct('ফলমূল')">কার্টে যোগ করুন</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 আমার বাজারের তালিকা</h2>
+
+<ul id="cartItems"></ul>
+
+<p id="count">মোট পণ্য: ০</p>
+
+<input
+id="address"
+placeholder="আপনার ডেলিভারি ঠিকানা">
+
+<button onclick="placeOrder()">
+অর্ডার জমা দিন
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function addProduct(name) {
+    cart.push(name);
+    showCart();
+}
+
+function showCart() {
+
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    cart.forEach(function(item) {
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+
+    document.getElementById("count").innerText =
+    "মোট পণ্য: " + cart.length;
+}
+
+function searchProducts() {
+
+    let value = document.getElementById("search")
+    .value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(function(card) {
+
+        card.style.display =
+        card.innerText.toLowerCase().includes(value)
+        ? "block" : "none";
+
+    });
+}
+
+function placeOrder() {
+
+    let address = document.getElementById("address").value.trim();
+
+    if (cart.length === 0) {
+        alert("আগে পণ্য কার্টে যোগ করুন!");
+        return;
+    }
+
+    if (!address) {
+        alert("ডেলিভারি ঠিকানা লিখুন!");
+        return;
+    }
+
+    alert("এটি পরীক্ষামূলক অর্ডার। প্রকৃত অর্ডারের জন্য Backend সংযোগ প্রয়োজন।");
+}
+
+</script>
+
+</body>
+</html>
