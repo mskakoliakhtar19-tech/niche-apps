@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার কার্ট - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .price {
+            color: #087b37;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🛒 আমার শপিং কার্ট</h2>
+
+    <div class="cart-item">
+        <h3>পণ্য ১</h3>
+        <p>পণ্যের নাম: নমুনা পণ্য</p>
+        <p>পরিমাণ: ১টি</p>
+        <p class="price">মূল্য: ৫০০ টাকা</p>
+    </div>
+
+    <div class="cart-item">
+        <h3>পণ্য ২</h3>
+        <p>পণ্যের নাম: নমুনা পণ্য</p>
+        <p>পরিমাণ: ১টি</p>
+        <p class="price">মূল্য: ৮০০ টাকা</p>
+    </div>
+
+    <div class="cart-item">
+        <h3>মোট মূল্য: ১,৩০০ টাকা</h3>
+        <button onclick="checkout()">অর্ডার করুন</button>
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function checkout() {
+        alert("অর্ডার করার সুবিধাটি পরবর্তী ধাপে চালু করা হবে।");
+    }
+</script>
+
+</body>
+</html>
