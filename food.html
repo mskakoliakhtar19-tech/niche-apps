@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - Food Delivery</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+}
+
+header {
+    background: #008b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.food-icon {
+    font-size: 45px;
+}
+
+.card h3 {
+    color: #008b50;
+}
+
+button {
+    background: #008b50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.cart {
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+@media(max-width: 350px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇧🇩 NICHE APPS</h1>
+<h3>🍔 Food Delivery</h3>
+<p>আপনার পছন্দের খাবার এখন ঘরে বসেই</p>
+</header>
+
+<div class="container">
+
+<h2>খাবার খুঁজুন</h2>
+
+<input
+type="search"
+id="search"
+placeholder="খাবারের নাম লিখুন..."
+oninput="searchFood()">
+
+<h2>জনপ্রিয় খাবার</h2>
+
+<div class="grid" id="foodList">
+
+<div class="card">
+<div class="food-icon">🍕</div>
+<h3>পিজ্জা</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('পিজ্জা')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="card">
+<div class="food-icon">🍔</div>
+<h3>বার্গার</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('বার্গার')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="card">
+<div class="food-icon">🍗</div>
+<h3>চিকেন</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('চিকেন')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="card">
+<div class="food-icon">🍛</div>
+<h3>বিরিয়ানি</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('বিরিয়ানি')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="card">
+<div class="food-icon">🍜</div>
+<h3>নুডলস</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('নুডলস')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+<div class="card">
+<div class="food-icon">🥪</div>
+<h3>স্যান্ডউইচ</h3>
+<p>মূল্য: রেস্টুরেন্ট নির্ধারণ করবে</p>
+<button onclick="addFood('স্যান্ডউইচ')">
+কার্টে যোগ করুন
+</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 আমার খাবারের কার্ট</h2>
+
+<ul id="cartItems"></ul>
+
+<p id="total">মোট খাবার: ০</p>
+
+<input
+type="text"
+id="address"
+placeholder="আপনার ডেলিভারি ঠিকানা">
+
+<button onclick="placeOrder()">
+অর্ডার জমা দিন
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function addFood(name) {
+
+    cart.push(name);
+
+    showCart();
+
+}
+
+function showCart() {
+
+    const list = document.getElementById("cartItems");
+
+    list.innerHTML = "";
+
+    cart.forEach(function(item) {
+
+        let li = document.createElement("li");
+
+        li.textContent = item;
+
+        list.appendChild(li);
+
+    });
+
+    document.getElementById("total").innerText =
+    "মোট খাবার: " + cart.length;
+
+}
+
+function searchFood() {
+
+    const value =
+    document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(function(card) {
+
+        card.style.display =
+        card.innerText.toLowerCase().includes(value)
+        ? "block" : "none";
+
+    });
+
+}
+
+function placeOrder() {
+
+    const address =
+    document.getElementById("address").value.trim();
+
+    if (cart.length === 0) {
+        alert("আগে খাবার কার্টে যোগ করুন!");
+        return;
+    }
+
+    if (address === "") {
+        alert("আপনার ডেলিভারি ঠিকানা লিখুন!");
+        return;
+    }
+
+    alert("এটি পরীক্ষামূলক অর্ডার। Backend সংযোগের পর প্রকৃত অর্ডার চালু হবে।");
+
+}
+
+</script>
+
+</body>
+</html>
