@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion - NICHE APPS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+header {
+    background: #673ab7;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.container {
+    padding: 15px;
+}
+input {
+    width: 95%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.card {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #ddd;
+}
+.icon {
+    font-size: 40px;
+}
+button {
+    background: #673ab7;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#cart {
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👗 NICHE APPS Fashion</h1>
+    <p>বাংলাদেশের সব প্রয়োজন, এখন এক অ্যাপেই।</p>
+</header>
+
+<div class="container">
+
+    <h2>ফ্যাশন পণ্য খুঁজুন</h2>
+    <input type="text" id="search"
+    placeholder="পণ্যের নাম লিখুন..."
+    oninput="searchProducts()">
+
+    <h2>ফ্যাশন ক্যাটাগরি</h2>
+
+    <div class="grid" id="products">
+
+        <div class="card">
+            <div class="icon">👕</div>
+            <h3>পুরুষদের পোশাক</h3>
+            <button onclick="addCart('পুরুষদের পোশাক')">কার্টে যোগ করুন</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">👗</div>
+            <h3>মহিলাদের পোশাক</h3>
+            <button onclick="addCart('মহিলাদের পোশাক')">কার্টে যোগ করুন</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧒</div>
+            <h3>শিশুদের পোশাক</h3>
+            <button onclick="addCart('শিশুদের পোশাক')">কার্টে যোগ করুন</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">👟</div>
+            <h3>জুতা</h3>
+            <button onclick="addCart('জুতা')">কার্টে যোগ করুন</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">👜</div>
+            <h3>ব্যাগ</h3>
+            <button onclick="addCart('ব্যাগ')">কার্টে যোগ করুন</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌚</div>
+            <h3>ঘড়ি</h3>
+            <button onclick="addCart('ঘড়ি')">কার্টে যোগ করুন</button>
+        </div>
+
+    </div>
+
+    <div id="cart">
+        <h2>🛒 আপনার কার্ট</h2>
+        <ul id="cartItems"></ul>
+        <p>এটি শুধু ডেমো কার্ট। এখনো আসল অর্ডার ব্যবস্থা চালু হয়নি।</p>
+    </div>
+
+</div>
+
+<script>
+let cart = [];
+
+function addCart(product) {
+    cart.push(product);
+    showCart();
+}
+
+function showCart() {
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    cart.forEach(function(item) {
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+function searchProducts() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+        card.style.display =
+        card.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
