@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যোগাযোগ - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087bdb;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📞 যোগাযোগ করুন</h2>
+
+    <div class="card">
+        <h3>NICHE APPS</h3>
+        <p>আমাদের সেবা বা অ্যাপ ব্যবহারে কোনো সমস্যা হলে যোগাযোগ করুন।</p>
+        <p>📧 ইমেইল: আপনার ইমেইল এখানে যুক্ত করুন</p>
+        <p>📱 ফোন: আপনার ফোন নম্বর এখানে যুক্ত করুন</p>
+    </div>
+
+    <div class="card">
+        <h3>✉️ আমাদের মেসেজ পাঠান</h3>
+
+        <form onsubmit="sendContact(event)">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="আপনার নাম"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="আপনার ইমেইল"
+                required
+            >
+
+            <textarea
+                id="message"
+                placeholder="আপনার মেসেজ লিখুন"
+                rows="5"
+                required
+            ></textarea>
+
+            <button type="submit">মেসেজ পাঠান</button>
+
+        </form>
+
+        <p id="result"></p>
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function sendContact(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+
+        document.getElementById("result").innerText =
+            "ধন্যবাদ " + name +
+            "! আপনার মেসেজটি ডেমো হিসেবে গ্রহণ করা হয়েছে।";
+
+        event.target.reset();
+    }
+</script>
+
+</body>
+</html>
