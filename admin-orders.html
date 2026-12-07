@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NICHE APPS - Order Management</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    button, select {
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      margin: 5px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .order-card {
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      color: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>NICHE APPS</h1>
+  <p>Order Management</p>
+</header>
+
+<main>
+
+  <div class="box">
+    <h2>অর্ডার পরিচালনা</h2>
+
+    <p>মোট অর্ডার: <strong id="totalOrders">0</strong></p>
+
+    <button id="refreshButton">রিফ্রেশ করুন</button>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="box">
+    <h3>অর্ডারের তালিকা</h3>
+    <div id="orderList">লোড হচ্ছে...</div>
+  </div>
+
+</main>
+
+<script type="module">
+
+  import { auth, app } from "./firebase.js";
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const db = getFirestore(app);
+
+  const orderList = document.getElementById("orderList");
+  const message = document.getElementById("message");
+  const totalOrders = document.getElementById("totalOrders");
+
+  function showText(value) {
+    return String(value ?? "তথ্য নেই");
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+      window.location.href = "admin-login.html";
+      return;
+    }
+
+    try {
+
+      const adminDoc = await getDoc(
+        doc(db, "admins", user.uid)
+      );
+
+      if (!adminDoc.exists()) {
+        await signOut(auth);
+        window.location.href = "admin-login.html";
+        return;
+      }
+
+      loadOrders();
+
+    } catch (error) {
+
+      message.textContent =
+        "Admin অনুমতি যাচাই করা যায়নি।";
+
+      orderList.textContent = "";
+
+    }
+
+  });
+
+  async function loadOrders() {
+
+    orderList.textContent = "অর্ডার লোড হচ্ছে...";
+
+    try {
+
+      const snapshot = await getDocs(
+        collection(db, "orders")
+      );
+
+      totalOrders.textContent = snapshot.size;
+
+      orderList.replaceChildren();
+
+      if (snapshot.empty) {
+        orderList.textContent = "এখনো কোনো অর্ডার নেই।";
+        return;
+      }
+
+      snapshot.forEach((item) => {
+
+        const data = item.data();
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        const title = document.createElement("h3");
+        title.textContent = "অর্ডার: " + item.id;
+
+        const customer = document.createElement("p");
+        customer.textContent =
+          "গ্রাহক: " + showText(data.customerName || data.name);
+
+        const amount = document.createElement("p");
+        amount.textContent =
+          "মোট টাকা: " + showText(data.total);
+
+        const status = document.createElement("p");
+        status.textContent =
+          "অবস্থা: " + showText(data.status);
+
+        card.append(title, customer, amount, status);
+
+        orderList.appendChild(card);
+
+      });
+
+    } catch (error) {
+
+      console.error(error);
+
+      orderList.textContent =
+        "অর্ডার লোড করা যায়নি। Firebase সেটিংস পরীক্ষা করুন।";
+
+    }
+
+  }
+
+  document.getElementById("refreshButton")
+    .addEventListener("click", loadOrders);
+
+</script>
+
+</body>
+</html>
