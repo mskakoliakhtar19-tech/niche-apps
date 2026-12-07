@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাহায্য কেন্দ্র - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🎧 NICHE APPS সাহায্য কেন্দ্র</h2>
+
+    <div class="card">
+        <h3>আমাদের সম্পর্কে</h3>
+        <p>NICHE APPS ব্যবহারকারীদের বিভিন্ন অনলাইন সেবা দেওয়ার একটি প্ল্যাটফর্ম।</p>
+    </div>
+
+    <div class="card">
+        <h3>❓ সাধারণ প্রশ্ন</h3>
+        <p><b>প্রশ্ন:</b> কীভাবে অর্ডার করব?</p>
+        <p>উত্তর: পছন্দের সেবা নির্বাচন করে অর্ডার করতে পারবেন।</p>
+
+        <p><b>প্রশ্ন:</b> অর্ডার কোথায় দেখব?</p>
+        <p>উত্তর: আমার অর্ডার পেজে দেখতে পারবেন।</p>
+    </div>
+
+    <div class="card">
+        <h3>📩 আমাদের মেসেজ পাঠান</h3>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name"
+                placeholder="আপনার নাম" required>
+
+            <input type="email" id="email"
+                placeholder="আপনার ইমেইল" required>
+
+            <textarea id="message"
+                placeholder="আপনার সমস্যা লিখুন"
+                rows="5" required></textarea>
+
+            <button type="submit">মেসেজ পাঠান</button>
+        </form>
+
+        <p id="result"></p>
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function sendMessage(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        document.getElementById("result").innerText =
+            "ধন্যবাদ " + name +
+            "! আপনার মেসেজটি ডেমো হিসেবে গ্রহণ করা হয়েছে।";
+
+        console.log({ name, email, message });
+
+        event.target.reset();
+    }
+</script>
+
+</body>
+</html>
