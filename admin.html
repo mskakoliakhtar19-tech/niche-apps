@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NICHE APPS - Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .welcome {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px 12px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    .card h2 {
+      margin: 0;
+      color: #2563eb;
+      font-size: 25px;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .section {
+      background: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>NICHE APPS</h1>
+    <p>Admin Dashboard</p>
+  </header>
+
+  <main class="container">
+
+    <div class="welcome">
+      <h2>স্বাগতম, Administrator!</h2>
+      <p>আপনার অ্যাপের প্রশাসনিক ড্যাশবোর্ড।</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h2 id="users">0</h2>
+        <p>মোট ব্যবহারকারী</p>
+      </div>
+
+      <div class="card">
+        <h2 id="orders">0</h2>
+        <p>মোট অর্ডার</p>
+      </div>
+
+      <div class="card">
+        <h2 id="products">0</h2>
+        <p>মোট পণ্য</p>
+      </div>
+
+      <div class="card">
+        <h2 id="bookings">0</h2>
+        <p>মোট বুকিং</p>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <h3>প্রশাসনিক কার্যক্রম</h3>
+
+      <button onclick="showMessage('User Management')">
+        ব্যবহারকারী পরিচালনা
+      </button>
+
+      <button onclick="showMessage('Order Management')">
+        অর্ডার পরিচালনা
+      </button>
+
+      <button onclick="showMessage('Product Management')">
+        পণ্য পরিচালনা
+      </button>
+
+      <button onclick="showMessage('Booking Management')">
+        বুকিং পরিচালনা
+      </button>
+    </div>
+
+    <div class="section">
+      <h3>সিস্টেম তথ্য</h3>
+      <p>অ্যাপের নাম: NICHE APPS</p>
+      <p>ড্যাশবোর্ড: Admin Panel</p>
+      <p>অবস্থা: প্রাথমিক সংস্করণ</p>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 NICHE APPS. All Rights Reserved.
+  </footer>
+
+  <script>
+    function showMessage(section) {
+      alert(section + " পেজটি পরবর্তী ধাপে সংযুক্ত করা হবে।");
+    }
+  </script>
+
+</body>
+</html>
