@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - All Services</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body {
+    margin: 0;
+    background: #f3f7f5;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    background: #008b50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    padding: 15px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.service-card {
+    background: white;
+    padding: 22px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.service-card a {
+    text-decoration: none;
+    color: #222;
+}
+
+.service-card .icon {
+    font-size: 38px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    color: #008b50;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #666;
+}
+
+#searchMessage {
+    text-align: center;
+    color: red;
+}
+
+.footer {
+    background: #008b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<h1>🇧🇩 NICHE APPS</h1>
+
+<p>সবার আগে বাংলাদেশ</p>
+
+<p>বাংলাদেশের সব প্রয়োজন, এখন এক অ্যাপেই।</p>
+
+</header>
+
+<div class="container">
+
+<h2>আমাদের সকল সেবা</h2>
+
+<input
+type="search"
+id="searchInput"
+class="search-box"
+placeholder="আপনার প্রয়োজনীয় সেবা খুঁজুন..."
+oninput="searchServices()">
+
+<p id="searchMessage"></p>
+
+<div class="services-grid">
+
+<div class="service-card">
+<a href="pharmacy.html">
+<div class="icon">💊</div>
+<h3>অনলাইন ফার্মেসি</h3>
+<p>ওষুধ ও স্বাস্থ্যসেবা</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="food.html">
+<div class="icon">🍔</div>
+<h3>ফুড ডেলিভারি</h3>
+<p>পছন্দের খাবার অর্ডার</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="fashion.html">
+<div class="icon">👕</div>
+<h3>ফ্যাশন শপিং</h3>
+<p>পোশাক ও ফ্যাশন পণ্য</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="grocery.html">
+<div class="icon">🛒</div>
+<h3>মুদি বাজার</h3>
+<p>নিত্যপ্রয়োজনীয় পণ্য</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="electronics.html">
+<div class="icon">📱</div>
+<h3>ইলেকট্রনিক্স</h3>
+<p>মোবাইল ও গ্যাজেট</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="hospital.html">
+<div class="icon">🏥</div>
+<h3>হাসপাতাল</h3>
+<p>হাসপাতাল খুঁজুন</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="hotel.html">
+<div class="icon">🏨</div>
+<h3>হোটেল বুকিং</h3>
+<p>হোটেল খুঁজুন</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="bus.html">
+<div class="icon">🚌</div>
+<h3>বাস টিকিট</h3>
+<p>বাস ভ্রমণ বুকিং</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="train.html">
+<div class="icon">🚆</div>
+<h3>ট্রেন টিকিট</h3>
+<p>ট্রেন ভ্রমণ বুকিং</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="flight.html">
+<div class="icon">✈️</div>
+<h3>বিমান টিকিট</h3>
+<p>এয়ার টিকিট বুকিং</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="nearby.html">
+<div class="icon">🏪</div>
+<h3>কাছাকাছি দোকান</h3>
+<p>আপনার এলাকার দোকান</p>
+</a>
+</div>
+
+<div class="service-card">
+<a href="home-services.html">
+<div class="icon">🔧</div>
+<h3>হোম সার্ভিস</h3>
+<p>বাসায় বিভিন্ন সেবা</p>
+</a>
+</div>
+
+</div>
+
+</div>
+
+<footer class="footer">
+
+<h2>NICHE APPS 🇧🇩</h2>
+
+<p>বাংলাদেশের সব প্রয়োজন, এখন এক অ্যাপেই।</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
