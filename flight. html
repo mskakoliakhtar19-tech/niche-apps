@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flight Booking - NICHE APPS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+nav {
+    background: #102b4e;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.booking {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #dbeafe;
+    border-radius: 8px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NICHE APPS</h1>
+<p>Online Flight Booking</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="#booking">Flight Booking</a>
+</nav>
+
+<div class="container">
+
+<section class="booking" id="booking">
+
+<h2>✈️ বিমান টিকিট অনুসন্ধান</h2>
+
+<label>কোথা থেকে যাবেন?</label>
+<input type="text" id="from"
+placeholder="যেমন: Dhaka">
+
+<label>কোথায় যাবেন?</label>
+<input type="text" id="to"
+placeholder="যেমন: Dubai">
+
+<label>যাত্রার তারিখ</label>
+<input type="date" id="departure">
+
+<label>ফিরতি তারিখ (ঐচ্ছিক)</label>
+<input type="date" id="returnDate">
+
+<label>যাত্রীর সংখ্যা</label>
+<select id="passengers">
+<option value="1">১ জন</option>
+<option value="2">২ জন</option>
+<option value="3">৩ জন</option>
+<option value="4">৪ জন</option>
+<option value="5">৫ জন</option>
+</select>
+
+<label>কেবিন ক্লাস</label>
+<select id="class">
+<option value="Economy">Economy Class</option>
+<option value="Business">Business Class</option>
+<option value="First Class">First Class</option>
+</select>
+
+<button onclick="searchFlight()">
+বিমান খুঁজুন
+</button>
+
+<div class="result" id="result"></div>
+
+</section>
+</div>
+
+<footer>
+<p>© 2026 NICHE APPS</p>
+<p>All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function searchFlight() {
+
+    const from = document.getElementById("from").value.trim();
+    const to = document.getElementById("to").value.trim();
+    const departure = document.getElementById("departure").value;
+    const returnDate = document.getElementById("returnDate").value;
+    const passengers = document.getElementById("passengers").value;
+    const travelClass = document.getElementById("class").value;
+
+    const result = document.getElementById("result");
+
+    const today = new Date();
+    const todayString = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    if (!from || !to || !departure) {
+        alert("সব প্রয়োজনীয় তথ্য পূরণ করুন।");
+        return;
+    }
+
+    if (from.toLowerCase() === to.toLowerCase()) {
+        alert("যাত্রার স্থান ও গন্তব্য আলাদা হতে হবে।");
+        return;
+    }
+
+    if (departure < todayString) {
+        alert("অতীতের তারিখ নির্বাচন করা যাবে না।");
+        return;
+    }
+
+    if (returnDate && returnDate < departure) {
+        alert("ফিরতি তারিখ যাত্রার তারিখের আগে হতে পারবে না।");
+        return;
+    }
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>আপনার বিমান যাত্রার তথ্য</h3>
+        <p>যাত্রা শুরু: ${from}</p>
+        <p>গন্তব্য: ${to}</p>
+        <p>যাত্রার তারিখ: ${departure}</p>
+        <p>ফিরতি তারিখ: ${returnDate || "নির্ধারণ করা হয়নি"}</p>
+        <p>যাত্রী: ${passengers} জন</p>
+        <p>ক্লাস: ${travelClass}</p>
+        <hr>
+        <p>এটি প্রাথমিক অনুসন্ধান।</p>
+        <p>লাইভ ফ্লাইট, টিকিটের মূল্য ও আসন নিশ্চিত করতে
+        বিমান বুকিং সিস্টেমের API সংযোগ প্রয়োজন।</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
