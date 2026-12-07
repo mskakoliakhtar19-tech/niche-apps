@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hotel Booking - NICHE APPS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+nav {
+    background: #102b4e;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.booking {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hotels {
+    margin-top: 30px;
+}
+
+.hotel {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.hotel img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.hotel h3 {
+    margin: 12px 0;
+}
+
+.price {
+    color: #16834a;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.result {
+    display: none;
+    background: #dcfce7;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NICHE APPS</h1>
+<p>Online Hotel Booking Service</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="#booking">Booking</a>
+<a href="#hotels">Hotels</a>
+</nav>
+
+<div class="container">
+
+<section class="booking" id="booking">
+
+<h2>🏨 হোটেল বুকিং</h2>
+
+<label>শহর বা জেলা নির্বাচন করুন</label>
+<input type="text" id="location"
+placeholder="যেমন: ঢাকা, কক্সবাজার">
+
+<label>চেক-ইন তারিখ</label>
+<input type="date" id="checkin">
+
+<label>চেক-আউট তারিখ</label>
+<input type="date" id="checkout">
+
+<label>অতিথির সংখ্যা</label>
+<select id="guests">
+<option value="1">১ জন</option>
+<option value="2">২ জন</option>
+<option value="3">৩ জন</option>
+<option value="4">৪ জন</option>
+</select>
+
+<label>রুমের ধরন</label>
+<select id="room">
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Family Room</option>
+<option>Deluxe Room</option>
+</select>
+
+<button onclick="searchHotel()">
+হোটেল খুঁজুন
+</button>
+
+<div class="result" id="result"></div>
+
+</section>
+
+<section class="hotels" id="hotels">
+
+<h2>জনপ্রিয় হোটেল</h2>
+
+<div class="hotel">
+<img src="https://placehold.co/600x350?text=Luxury+Hotel">
+<h3>Luxury Hotel</h3>
+<p>আধুনিক ও আরামদায়ক হোটেল</p>
+<p class="price">নমুনা মূল্য: ৳ ৩,০০০ / রাত</p>
+</div>
+
+<div class="hotel">
+<img src="https://placehold.co/600x350?text=Sea+View+Hotel">
+<h3>Sea View Hotel</h3>
+<p>সমুদ্রের মনোরম পরিবেশ</p>
+<p class="price">নমুনা মূল্য: ৳ ৪,০০০ / রাত</p>
+</div>
+
+<div class="hotel">
+<img src="https://placehold.co/600x350?text=Family+Hotel">
+<h3>Family Hotel</h3>
+<p>পরিবারের জন্য আরামদায়ক রুম</p>
+<p class="price">নমুনা মূল্য: ৳ ২,৫০০ / রাত</p>
+</div>
+
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NICHE APPS</p>
+<p>All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function searchHotel() {
+
+    const location =
+    document.getElementById("location").value.trim();
+
+    const checkin =
+    document.getElementById("checkin").value;
+
+    const checkout =
+    document.getElementById("checkout").value;
+
+    const guests =
+    document.getElementById("guests").value;
+
+    const room =
+    document.getElementById("room").value;
+
+    const result =
+    document.getElementById("result");
+
+    if (!location || !checkin || !checkout) {
+        alert("সব প্রয়োজনীয় তথ্য পূরণ করুন।");
+        return;
+    }
+
+    if (checkout <= checkin) {
+        alert("চেক-আউট তারিখ চেক-ইন তারিখের পরে হতে হবে।");
+        return;
+    }
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>আপনার বুকিং অনুসন্ধান</h3>
+        <p>স্থান: ${location}</p>
+        <p>চেক-ইন: ${checkin}</p>
+        <p>চেক-আউট: ${checkout}</p>
+        <p>অতিথি: ${guests} জন</p>
+        <p>রুম: ${room}</p>
+        <hr>
+        <p>এটি প্রাথমিক অনুসন্ধান।</p>
+        <p>প্রকৃত হোটেল, রুমের প্রাপ্যতা ও মূল্য
+        নিশ্চিত করতে বুকিং সিস্টেমের সংযোগ প্রয়োজন।</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
