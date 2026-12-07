@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electronics - NICHE APPS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+nav {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#172554,#2563eb);
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.search {
+    text-align: center;
+    padding: 20px;
+}
+
+.search input {
+    width: 90%;
+    max-width: 450px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.container {
+    padding: 20px;
+    text-align: center;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.product {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.product img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.product h3 {
+    margin: 10px 0;
+}
+
+.price {
+    color: #2563eb;
+    font-weight: bold;
+    margin: 10px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#cart {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NICHE APPS</h1>
+<p>Electronics Shopping Store</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+</nav>
+
+<section class="hero">
+<h2>Electronics Mega Store</h2>
+<p>আপনার পছন্দের ইলেকট্রনিক্স পণ্য কিনুন</p>
+</section>
+
+<section class="search">
+<input type="text"
+id="search"
+placeholder="পণ্য খুঁজুন..."
+onkeyup="searchProducts()">
+</section>
+
+<section class="container" id="products">
+
+<h2>আমাদের ইলেকট্রনিক্স পণ্য</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Phone">
+<h3>Smartphone</h3>
+<p class="price">৳ 15,000</p>
+<button onclick="addCart('Smartphone',15000)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Laptop">
+<h3>Laptop</h3>
+<p class="price">৳ 45,000</p>
+<button onclick="addCart('Laptop',45000)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Headphone">
+<h3>Headphone</h3>
+<p class="price">৳ 1,200</p>
+<button onclick="addCart('Headphone',1200)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Smart+Watch">
+<h3>Smart Watch</h3>
+<p class="price">৳ 2,500</p>
+<button onclick="addCart('Smart Watch',2500)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Smart+TV">
+<h3>Smart TV</h3>
+<p class="price">৳ 25,000</p>
+<button onclick="addCart('Smart TV',25000)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Camera">
+<h3>Digital Camera</h3>
+<p class="price">৳ 18,000</p>
+<button onclick="addCart('Camera',18000)">
+Add to Cart
+</button>
+</div>
+
+</div>
+</section>
+
+<section id="cart">
+<h2>🛒 Shopping Cart</h2>
+<div id="cartItems">আপনার কার্ট খালি।</div>
+<h3 id="total">মোট: ৳ 0</h3>
+</section>
+
+<footer>
+<p>© 2026 NICHE APPS</p>
+<p>All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addCart(name, price) {
+
+cart.push({name, price});
+total += price;
+
+document.getElementById("cartItems").innerHTML =
+cart.map(item =>
+item.name + " - ৳ " + item.price
+).join("<br>");
+
+document.getElementById("total").innerText =
+"মোট: ৳ " + total;
+
+}
+
+function searchProducts() {
+
+let value =
+document.getElementById("search").value.toLowerCase();
+
+let products =
+document.querySelectorAll(".product");
+
+products.forEach(product => {
+
+product.style.display =
+product.innerText.toLowerCase().includes(value)
+? "" : "none";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
