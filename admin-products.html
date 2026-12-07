@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NICHE APPS - Product Management</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .product {
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>NICHE APPS</h1>
+  <p>Product Management</p>
+</header>
+
+<main>
+
+  <div class="box">
+    <h2>নতুন পণ্য যোগ করুন</h2>
+
+    <form id="productForm">
+
+      <input
+        type="text"
+        id="productName"
+        placeholder="পণ্যের নাম"
+        required
+      >
+
+      <input
+        type="number"
+        id="productPrice"
+        placeholder="পণ্যের দাম"
+        min="0"
+        step="0.01"
+        required
+      >
+
+      <input
+        type="text"
+        id="productCategory"
+        placeholder="পণ্যের ক্যাটাগরি"
+        required
+      >
+
+      <input
+        type="url"
+        id="productImage"
+        placeholder="পণ্যের ছবির URL (ঐচ্ছিক)"
+      >
+
+      <button type="submit" id="saveButton">
+        পণ্য সংরক্ষণ করুন
+      </button>
+
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="box">
+    <h2>পণ্যের তালিকা</h2>
+
+    <p>মোট পণ্য: <strong id="totalProducts">0</strong></p>
+
+    <button id="refreshButton">রিফ্রেশ করুন</button>
+
+    <div id="productList">লোড হচ্ছে...</div>
+  </div>
+
+</main>
+
+<script type="module">
+
+  import { auth } from "./firebase.js";
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    getDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  import { app } from "./firebase.js";
+
+  const db = getFirestore(app);
+
+  const form = document.getElementById("productForm");
+  const message = document.getElementById("message");
+  const productList = document.getElementById("productList");
+
+  let authorized = false;
+
+  onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+      window.location.href = "admin-login.html";
+      return;
+    }
+
+    try {
+
+      const adminDoc = await getDoc(
+        doc(db, "admins", user.uid)
+      );
+
+      if (!adminDoc.exists()) {
+        await signOut(auth);
+        window.location.href = "admin-login.html";
+        return;
+      }
+
+      authorized = true;
+      loadProducts();
+
+    } catch (error) {
+
+      message.textContent = "Admin অনুমতি যাচাই করা যায়নি।";
+
+    }
+
+  });
+
+  async function loadProducts() {
+
+    productList.textContent = "লোড হচ্ছে...";
+
+    try {
+
+      const snapshot = await getDocs(
+        collection(db, "products")
+      );
+
+      document.getElementById("totalProducts").textContent =
+        snapshot.size;
+
+      productList.replaceChildren();
+
+      if (snapshot.empty) {
+        productList.textContent = "এখনো কোনো পণ্য নেই।";
+        return;
+      }
+
+      snapshot.forEach(item => {
+
+        const data = item.data();
+
+        const card = document.createElement("div");
+        card.className = "product";
+
+        const name = document.createElement("h3");
+        name.textContent = data.name || "নাম নেই";
+
+        const price = document.createElement("p");
+        price.textContent = "দাম: " + (data.price ?? "নেই") + " টাকা";
+
+        const category = document.createElement("p");
+        category.textContent = "ক্যাটাগরি: " + (data.category || "নেই");
+
+        card.append(name, price, category);
+        productList.appendChild(card);
+
+      });
+
+    } catch (error) {
+
+      productList.textContent = "পণ্য লোড করা যায়নি।";
+
+    }
+
+  }
+
+  form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!authorized || !auth.currentUser) {
+      message.textContent = "Admin অনুমতি পাওয়া যায়নি।";
+      return;
+    }
+
+    const name = document.getElementById("productName").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const category = document.getElementById("productCategory").value.trim();
+    const image = document.getElementById("productImage").value.trim();
+
+    if (!name || !category || !Number.isFinite(price) || price < 0) {
+      message.textContent = "সঠিক পণ্যের তথ্য দিন।";
+      return;
+    }
+
+    const button = document.getElementById("saveButton");
+    button.disabled = true;
+
+    try {
+
+      await addDoc(collection(db, "products"), {
+        name,
+        price,
+        category,
+        image,
+        createdAt: serverTimestamp()
+      });
+
+      message.textContent = "পণ্য সফলভাবে সংরক্ষণ হয়েছে!";
+
+      form.reset();
+      await loadProducts();
+
+    } catch (error) {
+
+      console.error(error);
+      message.textContent = "পণ্য সংরক্ষণ করা যায়নি।";
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
+  });
+
+  document.getElementById("refreshButton")
+    .addEventListener("click", loadProducts);
+
+</script>
+
+</body>
+</html>
