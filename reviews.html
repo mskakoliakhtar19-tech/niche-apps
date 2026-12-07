@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রিভিউ - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087bdb;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>⭐ রেটিং ও রিভিউ</h2>
+
+    <div class="card">
+        <h3>আপনার মতামত দিন</h3>
+
+        <form onsubmit="submitReview(event)">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="আপনার নাম"
+                required
+            >
+
+            <select id="rating" required>
+                <option value="">রেটিং নির্বাচন করুন</option>
+                <option value="5">⭐⭐⭐⭐⭐ - ৫ স্টার</option>
+                <option value="4">⭐⭐⭐⭐ - ৪ স্টার</option>
+                <option value="3">⭐⭐⭐ - ৩ স্টার</option>
+                <option value="2">⭐⭐ - ২ স্টার</option>
+                <option value="1">⭐ - ১ স্টার</option>
+            </select>
+
+            <textarea
+                id="review"
+                placeholder="আপনার রিভিউ লিখুন"
+                rows="5"
+                required
+            ></textarea>
+
+            <button type="submit">রিভিউ জমা দিন</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>সাম্প্রতিক রিভিউ</h3>
+        <div id="reviewList">
+            <p>এখনো কোনো রিভিউ জমা হয়নি।</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function submitReview(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const rating = document.getElementById("rating").value;
+        const review = document.getElementById("review").value;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("h4");
+        title.textContent = name + " - " + rating + "/5 ⭐";
+
+        const description = document.createElement("p");
+        description.textContent = review;
+
+        card.appendChild(title);
+        card.appendChild(description);
+
+        const list = document.getElementById("reviewList");
+        list.innerHTML = "";
+        list.prepend(card);
+
+        event.target.reset();
+        alert("আপনার রিভিউ গ্রহণ করা হয়েছে।");
+    }
+</script>
+
+</body>
+</html>
