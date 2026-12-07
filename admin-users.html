@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NICHE APPS - User Management</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .user-card {
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      color: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>NICHE APPS</h1>
+  <p>User Management</p>
+</header>
+
+<main>
+
+  <div class="box">
+    <h2>ব্যবহারকারী পরিচালনা</h2>
+    <p>মোট ব্যবহারকারী: <strong id="totalUsers">0</strong></p>
+
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="ইমেইল দিয়ে ব্যবহারকারী খুঁজুন"
+    >
+
+    <button id="refreshButton">তালিকা রিফ্রেশ করুন</button>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="box">
+    <h3>ব্যবহারকারীদের তালিকা</h3>
+    <div id="userList">লোড হচ্ছে...</div>
+  </div>
+
+</main>
+
+<script type="module">
+
+  import { auth } from "./firebase.js";
+  import { db } from "./database.js";
+
+  import {
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    collection,
+    getDocs,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const userList = document.getElementById("userList");
+  const message = document.getElementById("message");
+  const totalUsers = document.getElementById("totalUsers");
+
+  let users = [];
+
+  function safeText(value) {
+    return String(value ?? "")
+      .replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+      window.location.href = "admin-login.html";
+      return;
+    }
+
+    try {
+
+      const adminDoc = await getDoc(
+        doc(db, "admins", user.uid)
+      );
+
+      if (!adminDoc.exists()) {
+        await auth.signOut();
+        window.location.href = "admin-login.html";
+        return;
+      }
+
+      await loadUsers();
+
+    } catch (error) {
+
+      message.textContent =
+        "অনুমতি যাচাই করা যায়নি।";
+
+      userList.textContent = "";
+
+    }
+
+  });
+
+  async function loadUsers() {
+
+    userList.textContent = "লোড হচ্ছে...";
+
+    try {
+
+      const snapshot = await getDocs(
+        collection(db, "users")
+      );
+
+      users = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      totalUsers.textContent = users.length;
+
+      displayUsers(users);
+
+    } catch (error) {
+
+      userList.textContent =
+        "ব্যবহারকারীর তথ্য পাওয়া যায়নি।";
+
+      console.error(error);
+
+    }
+
+  }
+
+  function displayUsers(list) {
+
+    userList.replaceChildren();
+
+    if (list.length === 0) {
+      userList.textContent = "কোনো ব্যবহারকারী পাওয়া যায়নি।";
+      return;
+    }
+
+    list.forEach(user => {
+
+      const card = document.createElement("div");
+      card.className = "user-card";
+
+      const name = document.createElement("p");
+      name.textContent = "নাম: " + (user.name || "নাম দেওয়া হয়নি");
+
+      const email = document.createElement("p");
+      email.textContent = "ইমেইল: " + (user.email || "নেই");
+
+      const id = document.createElement("p");
+      id.textContent = "User ID: " + user.id;
+
+      card.append(name, email, id);
+      userList.appendChild(card);
+
+    });
+
+  }
+
+  document.getElementById("searchInput")
+    .addEventListener("input", function() {
+
+      const search = this.value.toLowerCase();
+
+      const filtered = users.filter(user =>
+        String(user.email || "")
+          .toLowerCase()
+          .includes(search)
+      );
+
+      displayUsers(filtered);
+
+    });
+
+  document.getElementById("refreshButton")
+    .addEventListener("click", loadUsers);
+
+</script>
+
+</body>
+</html>
