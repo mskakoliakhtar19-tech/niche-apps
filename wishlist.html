@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার পছন্দ - NICHE APPS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        .product {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #087bdb;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>❤️ আমার পছন্দের তালিকা</h2>
+
+    <div class="product" id="product1">
+        <h3>নমুনা পণ্য ১</h3>
+        <p>বিবরণ: এটি একটি নমুনা পণ্য।</p>
+        <p class="price">মূল্য: ৫০০ টাকা</p>
+        <button onclick="removeProduct('product1')">
+            তালিকা থেকে সরান
+        </button>
+    </div>
+
+    <div class="product" id="product2">
+        <h3>নমুনা পণ্য ২</h3>
+        <p>বিবরণ: এটি আরেকটি নমুনা পণ্য।</p>
+        <p class="price">মূল্য: ৮০০ টাকা</p>
+        <button onclick="removeProduct('product2')">
+            তালিকা থেকে সরান
+        </button>
+    </div>
+
+    <a href="index.html" class="back">
+        🏠 হোম পেজে ফিরে যান
+    </a>
+
+</div>
+
+<script>
+    function removeProduct(id) {
+        const product = document.getElementById(id);
+
+        if (product) {
+            product.remove();
+            alert("পণ্যটি তালিকা থেকে সরানো হয়েছে।");
+        }
+    }
+</script>
+
+</body>
+</html>
