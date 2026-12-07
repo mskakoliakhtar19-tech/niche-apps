@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NICHE APPS - Bangladesh Location</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f7f4;
+    margin: 0;
+    padding: 15px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 25px auto;
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+h2 {
+    text-align: center;
+    color: #008b50;
+}
+
+p {
+    text-align: center;
+}
+
+select, input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #008b50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 12px;
+    background: #e7f7ed;
+    border-radius: 8px;
+    word-wrap: break-word;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🇧🇩 NICHE APPS</h2>
+
+<p>বাংলাদেশের আপনার লোকেশন নির্বাচন করুন</p>
+
+<select id="division">
+<option value="">বিভাগ নির্বাচন করুন</option>
+</select>
+
+<select id="district">
+<option value="">জেলা নির্বাচন করুন</option>
+</select>
+
+<input id="upazila" placeholder="উপজেলার নাম">
+
+<input id="union" placeholder="ইউনিয়নের নাম">
+
+<input id="area" placeholder="এলাকার নাম">
+
+<button onclick="saveLocation()">
+লোকেশন সংরক্ষণ করুন
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const locations = {
+
+"ঢাকা": [
+"ঢাকা","গাজীপুর","গোপালগঞ্জ","কিশোরগঞ্জ",
+"মাদারীপুর","মানিকগঞ্জ","মুন্সিগঞ্জ",
+"নারায়ণগঞ্জ","নরসিংদী","রাজবাড়ী",
+"শরীয়তপুর","ফরিদপুর","টাঙ্গাইল"
+],
+
+"চট্টগ্রাম": [
+"চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী",
+"নোয়াখালী","লক্ষ্মীপুর","চাঁদপুর",
+"ব্রাহ্মণবাড়িয়া","রাঙ্গামাটি","বান্দরবান",
+"খাগড়াছড়ি"
+],
+
+"রাজশাহী": [
+"রাজশাহী","নাটোর","নওগাঁ","পাবনা",
+"সিরাজগঞ্জ","বগুড়া","জয়পুরহাট","চাঁপাইনবাবগঞ্জ"
+],
+
+"খুলনা": [
+"খুলনা","বাগেরহাট","সাতক্ষীরা","যশোর",
+"নড়াইল","মাগুরা","ঝিনাইদহ","কুষ্টিয়া",
+"চুয়াডাঙ্গা","মেহেরপুর"
+],
+
+"বরিশাল": [
+"বরিশাল","ভোলা","পটুয়াখালী","পিরোজপুর",
+"বরগুনা","ঝালকাঠি"
+],
+
+"সিলেট": [
+"সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"
+],
+
+"রংপুর": [
+"রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম",
+"লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"
+],
+
+"ময়মনসিংহ": [
+"ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"
+]
+
+};
+
+const division = document.getElementById("division");
+const district = document.getElementById("district");
+
+Object.keys(locations).forEach(name => {
+
+    let option = document.createElement("option");
+
+    option.value = name;
+    option.textContent = name;
+
+    division.appendChild(option);
+
+});
+
+division.addEventListener("change", function() {
+
+    district.innerHTML =
+    '<option value="">জেলা নির্বাচন করুন</option>';
+
+    const selected = locations[this.value] || [];
+
+    selected.forEach(name => {
+
+        let option = document.createElement("option");
+
+        option.value = name;
+        option.textContent = name;
+
+        district.appendChild(option);
+
+    });
+
+});
+
+function saveLocation() {
+
+    const data = {
+
+        division: division.value,
+
+        district: district.value,
+
+        upazila: document.getElementById("upazila").value,
+
+        union: document.getElementById("union").value,
+
+        area: document.getElementById("area").value
+
+    };
+
+    if (!data.division || !data.district) {
+
+        alert("বিভাগ এবং জেলা নির্বাচন করুন!");
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "niche_user_location",
+        JSON.stringify(data)
+    );
+
+    document.getElementById("result").innerHTML =
+
+    "<h3>আপনার লোকেশন সংরক্ষিত হয়েছে!</h3>" +
+
+    "বিভাগ: " + data.division + "<br>" +
+    "জেলা: " + data.district + "<br>" +
+    "উপজেলা: " + data.upazila + "<br>" +
+    "ইউনিয়ন: " + data.union + "<br>" +
+    "এলাকা: " + data.area;
+
+}
+
+</script>
+
+</body>
+</html>
