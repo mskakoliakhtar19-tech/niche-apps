@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Train Ticket - NICHE APPS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #222;
+}
+
+header {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+nav {
+    background: #123b25;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.booking {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #16834a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #dcfce7;
+    border-radius: 8px;
+}
+
+footer {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NICHE APPS</h1>
+<p>Online Train Ticket Service</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="#booking">Train Booking</a>
+</nav>
+
+<div class="container">
+
+<section class="booking" id="booking">
+
+<h2>🚆 ট্রেন টিকিট অনুসন্ধান</h2>
+
+<label>যাত্রা শুরুর স্টেশন</label>
+<input type="text" id="from"
+placeholder="যেমন: ঢাকা">
+
+<label>গন্তব্য স্টেশন</label>
+<input type="text" id="to"
+placeholder="যেমন: চট্টগ্রাম">
+
+<label>যাত্রার তারিখ</label>
+<input type="date" id="date">
+
+<label>যাত্রীর সংখ্যা</label>
+<select id="passengers">
+<option value="1">১ জন</option>
+<option value="2">২ জন</option>
+<option value="3">৩ জন</option>
+<option value="4">৪ জন</option>
+</select>
+
+<label>আসনের শ্রেণি</label>
+<select id="seat">
+<option value="Shovon">শোভন</option>
+<option value="Shovon Chair">শোভন চেয়ার</option>
+<option value="First Seat">ফার্স্ট সিট</option>
+<option value="Snigdha">স্নিগ্ধা</option>
+<option value="AC">এসি</option>
+</select>
+
+<button onclick="searchTrain()">
+ট্রেন খুঁজুন
+</button>
+
+<div class="result" id="result"></div>
+
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 NICHE APPS</p>
+<p>All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function searchTrain() {
+
+    let from = document.getElementById("from").value.trim();
+    let to = document.getElementById("to").value.trim();
+    let date = document.getElementById("date").value;
+    let passengers = document.getElementById("passengers").value;
+    let seat = document.getElementById("seat").value;
+
+    let result = document.getElementById("result");
+
+    if (!from || !to || !date) {
+        alert("সব তথ্য পূরণ করুন।");
+        return;
+    }
+
+    if (from.toLowerCase() === to.toLowerCase()) {
+        alert("শুরুর স্টেশন ও গন্তব্য আলাদা হতে হবে।");
+        return;
+    }
+
+    if (date < new Date().toISOString().split("T")[0]) {
+        alert("অতীতের তারিখ নির্বাচন করা যাবে না।");
+        return;
+    }
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>আপনার যাত্রার তথ্য</h3>
+        <p>শুরুর স্টেশন: ${from}</p>
+        <p>গন্তব্য: ${to}</p>
+        <p>যাত্রার তারিখ: ${date}</p>
+        <p>যাত্রী: ${passengers} জন</p>
+        <p>আসনের শ্রেণি: ${seat}</p>
+        <hr>
+        <p>এটি প্রাথমিক অনুসন্ধান।</p>
+        <p>লাইভ ট্রেনের সময়সূচি, আসন ও
+        টিকিটের মূল্য জানতে রেলওয়ের
+        বুকিং সিস্টেমের সংযোগ প্রয়োজন।</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
